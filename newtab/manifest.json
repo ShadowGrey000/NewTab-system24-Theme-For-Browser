@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "system24 new tab",
+  "version": "1.5.0",
+  "description": "A TUI-style new tab page based on the system24 Discord theme, with settings for everything.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "options_page": "options.html",
+  "permissions": ["storage", "bookmarks", "topSites", "sessions", "tabs", "favicon", "search"]
+}

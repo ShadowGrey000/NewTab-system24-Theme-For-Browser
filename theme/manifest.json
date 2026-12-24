@@ -1,0 +1,114 @@
+{
+  "manifest_version": 3,
+  "name": "system24",
+  "version": "1.2.0",
+  "description": "Browser colors from the system24 Discord theme.",
+  "theme": {
+    "images": {},
+    "colors": {
+      "frame": [
+        38,
+        38,
+        38
+      ],
+      "frame_inactive": [
+        38,
+        38,
+        38
+      ],
+      "frame_incognito": [
+        38,
+        38,
+        38
+      ],
+      "frame_incognito_inactive": [
+        38,
+        38,
+        38
+      ],
+      "background_tab": [
+        38,
+        38,
+        38
+      ],
+      "background_tab_inactive": [
+        38,
+        38,
+        38
+      ],
+      "background_tab_incognito": [
+        38,
+        38,
+        38
+      ],
+      "background_tab_incognito_inactive": [
+        38,
+        38,
+        38
+      ],
+      "toolbar": [
+        20,
+        20,
+        20
+      ],
+      "tab_text": [
+        255,
+        56,
+        56
+      ],
+      "tab_background_text": [
+        174,
+        174,
+        174
+      ],
+      "tab_background_text_inactive": [
+        174,
+        174,
+        174
+      ],
+      "tab_background_text_incognito": [
+        174,
+        174,
+        174
+      ],
+      "tab_background_text_incognito_inactive": [
+        174,
+        174,
+        174
+      ],
+      "bookmark_text": [
+        174,
+        174,
+        174
+      ],
+      "toolbar_button_icon": [
+        255,
+        56,
+        56
+      ],
+      "omnibox_text": [
+        238,
+        238,
+        238
+      ],
+      "ntp_background": [
+        20,
+        20,
+        20
+      ],
+      "ntp_text": [
+        206,
+        206,
+        206
+      ],
+      "ntp_link": [
+        255,
+        56,
+        56
+      ]
+    },
+    "properties": {
+      "ntp_logo_alternate": 1
+    }
+  }
+}
