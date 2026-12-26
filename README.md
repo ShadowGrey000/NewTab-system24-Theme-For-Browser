@@ -57,6 +57,8 @@ Run the repository checks with `node verify.mjs`.
 
 ## License and credits
 
-[Personal use terms](LICENSE). Not affiliated with Google or the original system24 author.
+Copyright © 2026 ShadowGrey000. All Rights Reserved. Free for personal, non-commercial use. See [LICENSE](LICENSE) for details.
 
-Palettes and panel design: [system24](https://github.com/refact0r/system24) by refact0r (MIT). Font: DM Mono (SIL Open Font License, see `newtab/fonts/OFL.txt`).
+Not affiliated with Google or the original system24 author.
+
+Palettes and panel design: [system24](https://github.com/refact0r/system24) by refact0r ([MIT](newtab/system24-LICENSE.txt)). Font: DM Mono (SIL Open Font License, see `newtab/fonts/OFL.txt`).
