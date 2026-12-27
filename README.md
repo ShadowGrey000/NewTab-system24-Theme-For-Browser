@@ -17,6 +17,26 @@ The previews show the real page with sample bookmarks and tasks.
 
 ## Install
 
+### One-command installation
+
+This downloads v1.5.0, checks its SHA-256 hash and extracts it into `NewTab-system24-v1.5.0` in your home folder. It stops if that folder already exists.
+
+**Windows PowerShell**
+
+```powershell
+& { $ErrorActionPreference="Stop"; $d="$HOME/NewTab-system24-v1.5.0"; $z=[IO.Path]::GetTempFileName(); try { curl.exe -fLsS "https://github.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/releases/download/v1.5.0/NewTab-system24-1.5.0.zip" -o $z; if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $z).Hash -ne "bf096e385e403bd4301a10cd15b7d68041d00ccec50e38fa513b19bcb3a34572") { throw "Download or checksum failed" }; New-Item -ItemType Directory -Path $d | Out-Null; tar.exe -xf $z -C $d; if ($LASTEXITCODE) { throw "Extraction failed" }; Invoke-Item -LiteralPath "$d/NewTab-system24/newtab" } finally { Remove-Item -LiteralPath $z } }
+```
+
+**macOS or Linux**
+
+```sh
+(set -e; d="$HOME/NewTab-system24-v1.5.0"; z=$(mktemp); trap 'rm -f "$z"' EXIT; curl -fsSL "https://github.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/releases/download/v1.5.0/NewTab-system24-1.5.0.zip" -o "$z"; (if command -v sha256sum >/dev/null; then sha256sum "$z"; else shasum -a 256 "$z"; fi) | grep -qi "^bf096e385e403bd4301a10cd15b7d68041d00ccec50e38fa513b19bcb3a34572 " || { echo "Checksum failed" >&2; exit 1; }; mkdir "$d"; if command -v unzip >/dev/null; then unzip -q "$z" -d "$d"; else python3 -m zipfile -e "$z" "$d"; fi; echo "$d/NewTab-system24/newtab")
+```
+
+Continue with step 2 below. Keep the extension folder in place after loading it.
+
+### Manual download and browser setup
+
 1. Download `NewTab-system24-1.5.0.zip` from the [latest release](https://github.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and pick the `newtab` folder.
