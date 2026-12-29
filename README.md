@@ -17,23 +17,21 @@ The previews show the real page with sample bookmarks and tasks.
 
 ## Install
 
-### One-command installation
+### One command
 
-This downloads v1.5.0, checks its SHA-256 hash and extracts it into `NewTab-system24-v1.5.0` in your home folder. It stops if that folder already exists.
-
-**Windows PowerShell**
+Windows, in PowerShell:
 
 ```powershell
-& { $ErrorActionPreference="Stop"; $d="$HOME/NewTab-system24-v1.5.0"; $z=[IO.Path]::GetTempFileName(); try { curl.exe -fLsS "https://github.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/releases/download/v1.5.0/NewTab-system24-1.5.0.zip" -o $z; if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $z).Hash -ne "bf096e385e403bd4301a10cd15b7d68041d00ccec50e38fa513b19bcb3a34572") { throw "Download or checksum failed" }; New-Item -ItemType Directory -Path $d | Out-Null; tar.exe -xf $z -C $d; if ($LASTEXITCODE) { throw "Extraction failed" }; Invoke-Item -LiteralPath "$d/NewTab-system24/newtab" } finally { Remove-Item -LiteralPath $z } }
+irm https://raw.githubusercontent.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/main/install.ps1 | iex
 ```
 
-**macOS or Linux**
+macOS and Linux, in a terminal:
 
 ```sh
-(set -e; d="$HOME/NewTab-system24-v1.5.0"; z=$(mktemp); trap 'rm -f "$z"' EXIT; curl -fsSL "https://github.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/releases/download/v1.5.0/NewTab-system24-1.5.0.zip" -o "$z"; (if command -v sha256sum >/dev/null; then sha256sum "$z"; else shasum -a 256 "$z"; fi) | grep -qi "^bf096e385e403bd4301a10cd15b7d68041d00ccec50e38fa513b19bcb3a34572 " || { echo "Checksum failed" >&2; exit 1; }; mkdir "$d"; if command -v unzip >/dev/null; then unzip -q "$z" -d "$d"; else python3 -m zipfile -e "$z" "$d"; fi; echo "$d/NewTab-system24/newtab")
+curl -fsSL https://raw.githubusercontent.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/main/install.sh | sh
 ```
 
-Continue with step 2 below. Keep the extension folder in place after loading it.
+It downloads the latest release into a `NewTab-system24` folder in your home folder and checks that the file is intact. Then it shows the steps your browser needs you to do by hand, which are steps 2 to 5 below. Run it again to update. Your settings are kept.
 
 ### Manual download and browser setup
 
@@ -44,6 +42,20 @@ Continue with step 2 below. Keep the extension folder in place after loading it.
 5. Open a new tab. If Chrome asks whether to keep the changed new tab page, choose **Keep it**.
 
 Keep the folder where it is: Chrome loads the extensions from there. To update, replace the files in it and click reload (↻) on the **system24 new tab** card. Your settings are kept.
+
+**Uninstall** on Windows:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/main/install.ps1))) -Uninstall
+```
+
+On macOS and Linux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ShadowGrey000/NewTab-system24-Theme-For-Browser/main/install.sh | sh -s -- --uninstall
+```
+
+Then click **Remove** on its card in `chrome://extensions`.
 
 ## Use
 
